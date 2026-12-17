@@ -1,0 +1,16 @@
+{
+  "name": "sulthanyasin-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "cf:dev": "astro build && wrangler dev",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "devDependencies": {
+    "astro": "^7.5.0",
+    "wrangler": "^4.173.0"
+  }
+}

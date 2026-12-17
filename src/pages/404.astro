@@ -1,0 +1,16 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { profile } from "../data/portfolio";
+---
+
+<SiteLayout
+  title={`Page not found · ${profile.name}`}
+  description="The requested page could not be found."
+>
+  <section class="not-found">
+    <p class="not-found-code">404 · NOT FOUND</p>
+    <h1>This page isn’t here.</h1>
+    <p>The link may have moved or the URL doesn’t exist.</p>
+    <a class="pill-btn" href="/">← Back home</a>
+  </section>
+</SiteLayout>

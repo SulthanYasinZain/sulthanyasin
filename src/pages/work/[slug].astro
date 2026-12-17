@@ -1,0 +1,215 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import ProjectVisual from "../../components/ProjectVisual.astro";
+import WorkFigure from "../../components/WorkFigure.astro";
+import { profile, projects, type ProjectCaseStudy } from "../../data/portfolio";
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prevProject: projects[(index - 1 + projects.length) % projects.length],
+      nextProject: projects[(index + 1) % projects.length],
+    },
+  }));
+}
+
+type Props = {
+  project: ProjectCaseStudy;
+  prevProject: ProjectCaseStudy;
+  nextProject: ProjectCaseStudy;
+};
+
+const { project, prevProject, nextProject } = Astro.props;
+const showPager = projects.length > 1;
+
+function splitEmphasis(text: string): Array<{ text: string; italic: boolean }> {
+  return text
+    .split(/(\*[^*]+\*)/g)
+    .filter(Boolean)
+    .map((chunk) =>
+      chunk.startsWith("*") && chunk.endsWith("*") && chunk.length > 2
+        ? { text: chunk.slice(1, -1), italic: true }
+        : { text: chunk, italic: false }
+    );
+}
+---
+
+<SiteLayout
+  title={`${project.title} · ${profile.name}`}
+  description={project.tagline}
+>
+  <article
+    data-prev-href={showPager ? `/work/${prevProject.slug}` : undefined}
+    data-next-href={showPager ? `/work/${nextProject.slug}` : undefined}
+  >
+    <header class="article-site-header">
+      <div class="article-author">
+        <a class="identity-name article-author-link" href="/" data-back-home>
+          {profile.name}
+        </a>
+        <span class="identity-role">{profile.role}</span>
+      </div>
+      <a class="article-back-pill" href="/#projects">
+        <span aria-hidden="true">←</span>
+        <span>Back</span>
+      </a>
+    </header>
+
+    <header class="article-header">
+      <h1 class="article-title">{project.title}</h1>
+      <div class="article-meta">
+        <span>{project.year}</span>
+        <span aria-hidden="true">·</span>
+        <span>{project.role}</span>
+        <span aria-hidden="true">·</span>
+        <span>{project.category}</span>
+        {project.links.map((link) => (
+          <>
+            <span aria-hidden="true">·</span>
+            <a
+              class="article-meta-link"
+              href={link.href}
+              target={link.external ? "_blank" : undefined}
+              rel={link.external ? "noreferrer" : undefined}
+            >
+              {link.label} ↗
+            </a>
+          </>
+        ))}
+      </div>
+    </header>
+
+    <div class="article">
+      {project.lead.map((paragraph) => (
+        <p>
+          {splitEmphasis(paragraph).map((part) =>
+            part.italic ? <em>{part.text}</em> : part.text
+          )}
+        </p>
+      ))}
+
+      {project.heroImageKey ? (
+        <WorkFigure
+          imageKey={project.heroImageKey}
+          alt={project.imageAlt}
+          caption={project.figureCaption}
+          eager={true}
+        />
+      ) : (
+        <figure class="article-figure">
+          <ProjectVisual
+            slug={project.slug}
+            title={project.title}
+            image={project.image}
+            imageAlt={project.imageAlt}
+            variant="hero"
+          />
+          <figcaption class="article-caption">{project.figureCaption}</figcaption>
+        </figure>
+      )}
+
+      {project.sections.map((section) => (
+        <section>
+          <a href={`#${section.id}`} class="heading-anchor">
+            <svg
+              class="heading-anchor-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 19.0004L9.82843 19.1719C8.26634 20.734 5.73368 20.734 4.17158 19.1719L3.82843 18.8288C2.26634 17.2667 2.26633 14.734 3.82843 13.1719L7.17158 9.8288C8.73368 8.2667 11.2663 8.2667 12.8284 9.8288L13.1716 10.1719C13.8252 10.8256 14.2053 11.6491 14.312 12.5004"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M9.68799 12.5004C9.79463 13.3516 10.1748 14.1752 10.8284 14.8288L11.1715 15.1719C12.7336 16.734 15.2663 16.734 16.8284 15.1719L20.1715 11.8288C21.7336 10.2667 21.7336 7.73404 20.1715 6.17194L19.8284 5.8288C18.2663 4.2667 15.7336 4.2667 14.1715 5.8288L14 6.00037"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <h2 id={section.id}>{section.heading}</h2>
+          </a>
+
+          {section.paragraphs?.map((paragraph) => (
+            <p>
+              {splitEmphasis(paragraph).map((part) =>
+                part.italic ? <em>{part.text}</em> : part.text
+              )}
+            </p>
+          ))}
+
+          {section.bullets && (
+            <ul>
+              {section.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          )}
+
+          {section.figure && (
+            <WorkFigure
+              imageKey={section.figure.imageKey}
+              alt={section.figure.alt}
+              caption={section.figure.caption}
+            />
+          )}
+        </section>
+      ))}
+    </div>
+
+    {showPager && (
+      <nav class="article-pager" aria-label="Project navigation">
+        <a class="pager-link" href={`/work/${prevProject.slug}`}>
+          <span class="pager-dir">← Previous</span>
+          <span class="pager-title">{prevProject.title}</span>
+        </a>
+        <a class="pager-link pager-link--next" href={`/work/${nextProject.slug}`}>
+          <span class="pager-dir">Next →</span>
+          <span class="pager-title">{nextProject.title}</span>
+        </a>
+      </nav>
+    )}
+  </article>
+
+  <script>
+    const backLink = document.querySelector<HTMLAnchorElement>("[data-back-home]");
+    const articleEl = document.querySelector<HTMLElement>("article[data-next-href]");
+
+    document.addEventListener("keydown", (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (event.key === "Escape" && backLink) {
+        window.location.href = backLink.href;
+        return;
+      }
+
+      if (event.key === "ArrowLeft" && articleEl?.dataset.prevHref) {
+        event.preventDefault();
+        window.location.href = articleEl.dataset.prevHref;
+        return;
+      }
+
+      if (event.key === "ArrowRight" && articleEl?.dataset.nextHref) {
+        event.preventDefault();
+        window.location.href = articleEl.dataset.nextHref;
+      }
+    });
+  </script>
+</SiteLayout>

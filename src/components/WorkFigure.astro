@@ -1,0 +1,43 @@
+---
+import { Image } from "astro:assets";
+import biboHero from "../assets/work/bibo-hero.png";
+import biboSystem from "../assets/work/bibo-system.png";
+import biboReading from "../assets/work/bibo-reading.png";
+import biboIteration from "../assets/work/bibo-iteration.png";
+
+export type WorkImageKey =
+  | "bibo-hero"
+  | "bibo-system"
+  | "bibo-reading"
+  | "bibo-iteration";
+
+type Props = {
+  imageKey: WorkImageKey;
+  alt: string;
+  caption: string;
+  eager?: boolean;
+};
+
+const { imageKey, alt, caption, eager = false } = Astro.props;
+
+const imageMap = {
+  "bibo-hero": biboHero,
+  "bibo-system": biboSystem,
+  "bibo-reading": biboReading,
+  "bibo-iteration": biboIteration,
+} as const;
+---
+
+<figure class="article-figure">
+  <div class="figure-frame">
+    <Image
+      class="figure-img"
+      src={imageMap[imageKey]}
+      alt={alt}
+      widths={[640, 1280]}
+      sizes="(max-width: 680px) calc(100vw - 2rem), 640px"
+      loading={eager ? "eager" : "lazy"}
+    />
+  </div>
+  <figcaption class="article-caption">{caption}</figcaption>
+</figure>
