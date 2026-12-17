@@ -23,6 +23,64 @@ type Props = {
 
 const { project, prevProject, nextProject } = Astro.props;
 const showPager = projects.length > 1;
+const articleUrl = `${profile.website}/work/${project.slug}`;
+const articleTitle = project.seoTitle ?? `${project.title} · ${profile.name}`;
+const articleDescription = project.seoDescription ?? project.tagline;
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${profile.website}/#person`,
+      name: profile.name,
+      alternateName: profile.fullName,
+      url: `${profile.website}/`,
+    },
+    {
+      "@type": "Article",
+      "@id": `${articleUrl}#article`,
+      headline: articleTitle,
+      description: articleDescription,
+      url: articleUrl,
+      inLanguage: "en",
+      datePublished: project.year,
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": articleUrl,
+      },
+      isPartOf: {
+        "@id": `${profile.website}/#website`,
+      },
+      image: `${profile.website}/og.png`,
+      author: {
+        "@id": `${profile.website}/#person`,
+      },
+      publisher: {
+        "@id": `${profile.website}/#person`,
+      },
+      about: project.title,
+      articleSection: project.category,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: profile.name,
+          item: `${profile.website}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: project.title,
+          item: articleUrl,
+        },
+      ],
+    },
+  ],
+};
 
 function splitEmphasis(text: string): Array<{ text: string; italic: boolean }> {
   return text
@@ -37,8 +95,11 @@ function splitEmphasis(text: string): Array<{ text: string; italic: boolean }> {
 ---
 
 <SiteLayout
-  title={`${project.title} · ${profile.name}`}
-  description={project.tagline}
+  title={articleTitle}
+  description={articleDescription}
+  ogType="article"
+  ogImageAlt={project.imageAlt}
+  jsonLd={articleJsonLd}
 >
   <article
     data-prev-href={showPager ? `/work/${prevProject.slug}` : undefined}

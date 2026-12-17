@@ -7,11 +7,76 @@ import {
   profile,
   projects,
 } from "../data/portfolio";
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${profile.website}/#website`,
+      url: `${profile.website}/`,
+      name: profile.name,
+      inLanguage: "en",
+      publisher: {
+        "@id": `${profile.website}/#person`,
+      },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${profile.website}/#profilepage`,
+      url: `${profile.website}/`,
+      name: "Sulthan Yasin · Software Engineer (Full-Stack, UI & AWS)",
+      inLanguage: "en",
+      isPartOf: {
+        "@id": `${profile.website}/#website`,
+      },
+      mainEntity: {
+        "@id": `${profile.website}/#person`,
+      },
+    },
+    {
+      "@type": "Person",
+      "@id": `${profile.website}/#person`,
+      name: profile.name,
+      alternateName: profile.fullName,
+      jobTitle: profile.role,
+      url: `${profile.website}/`,
+      email: `mailto:${profile.email}`,
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: education.institution,
+        url: "https://www.upnvj.ac.id/",
+      },
+      hasCredential: credentials.map((c) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: c.title,
+        url: c.href,
+        recognizedBy: {
+          "@type": "Organization",
+          name: c.issuer,
+        },
+      })),
+      sameAs: profile.socials
+        .filter((item) => item.external)
+        .map((item) => item.href),
+      knowsAbout: [
+        "Full-stack web systems",
+        "UI craft",
+        "AWS cloud fundamentals",
+        "Next.js",
+        "TypeScript",
+        "Astro",
+      ],
+    },
+  ],
+};
 ---
 
 <SiteLayout
-  title={`${profile.name} · ${profile.role}`}
-  description={`${profile.name} (${profile.role}). ${profile.tagline}`}
+  title="Sulthan Yasin · Software Engineer (Full-Stack, UI & AWS)"
+  description="Sulthan Yasin, Software Engineer and Information Systems student at UPN Veteran Jakarta. Full-stack web systems, UI craft, AWS cloud, and BIBO case study."
+  ogImageAlt="Sulthan Yasin, Software Engineer portfolio preview"
+  jsonLd={homeJsonLd}
 >
   <header class="identity-header">
     <h1 class="identity-name">{profile.name}</h1>

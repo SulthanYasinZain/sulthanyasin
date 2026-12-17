@@ -67,6 +67,8 @@ export type ProjectCaseStudy = {
   category: string;
   year: string;
   tagline: string;
+  seoTitle?: string;
+  seoDescription?: string;
   summary: string;
   lead: string[];
   figureCaption: string;
@@ -170,6 +172,9 @@ export const projects: ProjectCaseStudy[] = [
     year: "2026",
     tagline:
       "A calm, adaptive reading app for children ages 3 to 8 with dyslexia symptoms, built for TechSprint Innovation Cup 2026.",
+    seoTitle: "BIBO Accessible Reading App Case Study · Sulthan Yasin",
+    seoDescription:
+      "How our team designed BIBO, a 3rd-place dyslexia-friendly reading app with OpenDyslexic UI, story simplification, 100% Maze UAT success, and 88.8 SUS.",
     summary:
       "Led a three-member UPN Veteran Jakarta team through User-Centered Design, Figma design system architecture, and Maze usability testing, placing 3rd at TechSprint Innovation Cup 2026 with 100% UAT task success and an 88.83 SUS average (n=15).",
     lead: [
