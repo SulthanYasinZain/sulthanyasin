@@ -56,7 +56,7 @@ export type ProjectLink = {
   external: boolean;
 };
 
-export type ProjectSlug = "anagata-lms" | "cevrio" | "bibo";
+export type ProjectSlug = "anagata-lms" | "cevrio" | "bibo" | "x-clone";
 
 export type ProjectCaseStudy = {
   slug: ProjectSlug;
@@ -163,8 +163,114 @@ export const credentials: CredentialItem[] = [
 
 export const projects: ProjectCaseStudy[] = [
   {
-    slug: "bibo",
+    slug: "x-clone",
     shortcut: "1",
+    title: "X-Clone",
+    shortDesc: "DevSecOps social app on Cloudflare Workers",
+    role: "Solo Engineer · DevSecOps & Full-Stack",
+    category: "DevSecOps & Edge Systems",
+    year: "2026",
+    tagline:
+      "A server-rendered social app on Cloudflare Workers built to test real DevSecOps controls: hardened auth, KV rate limiting, 6-job security CI, and live OWASP ZAP scanning.",
+    seoTitle: "X-Clone DevSecOps on Cloudflare Workers · Sulthan Yasin",
+    seoDescription:
+      "How I built and hardened X-Clone on Cloudflare Workers with PBKDF2 auth, KV rate limiting, Semgrep, Trivy, Gitleaks, OWASP ZAP DAST, and 31 Vitest tests.",
+    summary:
+      "Built and deployed a live Hono + HTMX social application on Cloudflare Workers (D1, KV, R2) protected by PBKDF2-SHA256 authentication, strict security headers, KV rate limiting, 31 Vitest unit tests, a 6-job GitHub Actions DevSecOps pipeline, and 15-minute /health uptime monitoring.",
+    lead: [
+      "Security done right stays invisible until something tries to break your app. Done wrong, it gets bolted on at the end, or skipped the moment a deadline gets tight.",
+      "I built X-Clone to practice the opposite order. It's a working social app at x.sulthanyasin.dev with posts, comments, likes, reposts, follows, profiles, and image uploads, built specifically to put a real DevSecOps loop around a live edge app.",
+      "So how do you harden a small Cloudflare Workers app without burying a solo codebase in enterprise noise?",
+      "Step one is shrinking what can go wrong in the first place.",
+    ],
+    figureCaption:
+      "Notice how every push clears six automated checks before code ever sits in front of D1, KV, and R2.",
+    metrics: [
+      { value: "6 Gates", label: "Security CI Jobs" },
+      { value: "31 Tests", label: "Vitest Passing" },
+      { value: "15 min", label: "Uptime Probe" },
+    ],
+    stack: [
+      "Hono 5",
+      "HTMX",
+      "Cloudflare Workers",
+      "D1 / KV / R2",
+      "Vitest",
+      "Semgrep",
+      "Trivy",
+      "Gitleaks",
+      "OWASP ZAP",
+    ],
+    links: [
+      {
+        label: "Live site",
+        href: "https://x.sulthanyasin.dev",
+        external: true,
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/SulthanYasinZain/x-clone",
+        external: true,
+      },
+    ],
+    image: "",
+    imageAlt:
+      "Architecture diagram of X-Clone DevSecOps pipeline showing six GitHub Actions security checks, hardened Cloudflare Workers edge middleware, D1/KV/R2 bindings, and 15-minute health monitoring",
+    sections: [
+      {
+        id: "shrinking-the-surface",
+        heading: "Shrinking the surface",
+        paragraphs: [
+          "X-Clone runs on Hono 5 and HTMX over Cloudflare Workers, backed by D1 for SQLite data, KV for sessions and rate limits, and R2 for uploaded images.",
+          "Skipping a heavy client framework cuts out whole classes of front-end state bugs. HTMX swaps server-rendered HTML fragments straight from the Worker, and every user-authored string runs through a single escapeHtml helper before it ever hits a response.",
+          "Image uploads face the same rule. Non-image MIME types fail with 415, files over 5 MB fail with 413, and accepted files land in R2 under random UUID keys so nobody can guess or overwrite paths.",
+          "Fewer moving parts means fewer places to hide a bug.",
+        ],
+      },
+      {
+        id: "auth-and-rate-limits",
+        heading: "Auth and rate limits",
+        paragraphs: [
+          "Passwords are derived directly with Web Crypto using PBKDF2-SHA256 across 100,000 iterations and a random 16-byte salt. Verification runs a constant-time byte XOR loop so response timing can't leak matching prefixes.",
+          "Sessions live in KV as 32-byte random hex tokens with a 7-day TTL, sent in HttpOnly, SameSite=Lax cookies that flip to Secure over HTTPS. Every response also passes through securityHeaders middleware for a strict Content-Security-Policy (no inline scripts, frame-ancestors none, form-action self), nosniff, DENY framing, and HTTPS-only HSTS.",
+          "Rate limiting sits in KV too, keyed by CF-Connecting-IP: 5 requests per minute on /login and /register, and 60 per minute on write routes, returning 429 with Retry-After and an HTMX alert fragment.",
+          "There's a deliberate trade-off here. KV is eventually consistent, and the limiter fails *open* if KV errors. I'm giving up exact-to-the-request counting so a storage hiccup never locks real users out.",
+        ],
+      },
+      {
+        id: "six-gates-in-ci",
+        heading: "Six gates in CI",
+        paragraphs: [
+          "Middleware only protects against the mistakes you remembered to code. To catch bad dependencies, leaked secrets, and live header regressions, every push to main or dev runs six least-privilege GitHub Actions jobs across four layers:",
+        ],
+        bullets: [
+          "Quality: frozen pnpm install, Worker type generation with tsc, 31 Vitest tests (auth, feed, security headers, rate limits, and health), and a production build.",
+          "Static & dependency scans: Semgrep SAST (p/auto) paired with pnpm audit --audit-level high against pnpm-lock.yaml.",
+          "Filesystem & secrets: Trivy failing on HIGH or CRITICAL unfixed issues, plus Gitleaks scanning the full git history (fetch-depth: 0).",
+          "Live DAST: OWASP ZAP baseline scanning the real production deployment at x.sulthanyasin.dev.",
+        ],
+      },
+      {
+        id: "tuning-out-the-noise",
+        heading: "Tuning out the noise",
+        paragraphs: [
+          "The first OWASP ZAP runs broke CI, and not for a good reason. Baseline scans throw warnings on details like inline style blocks, and failing builds on low-signal warnings trains you to ignore red checks.",
+          "I updated the workflow to pass -I so ZAP ignores informational warnings while still failing hard on real alerts. A noisy gate isn't a gate. A failure has to mean *stop*.",
+        ],
+      },
+      {
+        id: "watching-production",
+        heading: "Watching production",
+        paragraphs: [
+          "Hardening doesn't end at deploy. In production, requestLogger writes one structured JSON line per request to Workers Logs (method, path, status, duration, and IP) while deliberately leaving out query strings, request bodies, and cookies.",
+          "Every 15 minutes, a separate uptime workflow curls /health, which probes D1, KV, and R2 in parallel and returns 503 if any binding fails. If something breaks at the edge, you want to hear it from your own monitor *first*.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "bibo",
+    shortcut: "2",
     title: "BIBO",
     shortDesc: "3rd-place accessible reading app",
     role: "UI/UX Lead · 3-Person Team",

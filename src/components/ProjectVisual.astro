@@ -27,6 +27,203 @@ const {
       loading={variant === "hero" ? "eager" : "lazy"}
       decoding="async"
     />
+  ) : slug === "x-clone" ? (
+    <svg
+      class="project-visual-svg"
+      viewBox="0 0 1050 660"
+      role="img"
+      aria-label={imageAlt}
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <rect width="1050" height="660" fill="#fafafa" />
+      <rect x="34" y="34" width="982" height="592" rx="16" fill="#f4f4f5" stroke="#e4e4e7" />
+      <text
+        x="62"
+        y="76"
+        fill="#71717a"
+        font-family="'JetBrains Mono', monospace"
+        font-size="14"
+        font-weight="500"
+      >
+        X-CLONE · DEVSECOPS &amp; EDGE ARCHITECTURE (x.sulthanyasin.dev)
+      </text>
+
+      <!-- Left column: GitHub Actions CI (6 Gates) -->
+      <rect x="62" y="106" width="276" height="486" rx="14" fill="#ffffff" stroke="#e4e4e7" />
+      <rect x="86" y="130" width="176" height="28" rx="6" fill="#f0fdfa" stroke="#99f6e4" />
+      <text
+        x="98"
+        y="149"
+        fill="#0f766e"
+        font-family="'JetBrains Mono', monospace"
+        font-size="12.5"
+        font-weight="500"
+      >
+        GITHUB ACTIONS (6 GATES)
+      </text>
+
+      <rect x="86" y="176" width="228" height="56" rx="9" fill="#fafafa" stroke="#e4e4e7" />
+      <text x="102" y="201" fill="#111113" font-family="'Inter', sans-serif" font-size="14" font-weight="600">
+        Code Quality
+      </text>
+      <text x="102" y="220" fill="#52525b" font-family="'JetBrains Mono', monospace" font-size="11.5">
+        Typecheck + 31 Vitest
+      </text>
+
+      <rect x="86" y="244" width="228" height="56" rx="9" fill="#fafafa" stroke="#e4e4e7" />
+      <text x="102" y="269" fill="#111113" font-family="'Inter', sans-serif" font-size="14" font-weight="600">
+        Semgrep (SAST)
+      </text>
+      <text x="102" y="288" fill="#52525b" font-family="'JetBrains Mono', monospace" font-size="11.5">
+        p/auto static rules
+      </text>
+
+      <rect x="86" y="312" width="228" height="56" rx="9" fill="#fafafa" stroke="#e4e4e7" />
+      <text x="102" y="337" fill="#111113" font-family="'Inter', sans-serif" font-size="14" font-weight="600">
+        Dependency Audit (SCA)
+      </text>
+      <text x="102" y="356" fill="#52525b" font-family="'JetBrains Mono', monospace" font-size="11.5">
+        pnpm audit --audit-level high
+      </text>
+
+      <rect x="86" y="380" width="228" height="56" rx="9" fill="#fafafa" stroke="#e4e4e7" />
+      <text x="102" y="405" fill="#111113" font-family="'Inter', sans-serif" font-size="14" font-weight="600">
+        Trivy FS Scan
+      </text>
+      <text x="102" y="424" fill="#52525b" font-family="'JetBrains Mono', monospace" font-size="11.5">
+        Fail on HIGH / CRITICAL
+      </text>
+
+      <rect x="86" y="448" width="228" height="56" rx="9" fill="#fafafa" stroke="#e4e4e7" />
+      <text x="102" y="473" fill="#111113" font-family="'Inter', sans-serif" font-size="14" font-weight="600">
+        Gitleaks Secrets
+      </text>
+      <text x="102" y="492" fill="#52525b" font-family="'JetBrains Mono', monospace" font-size="11.5">
+        Full history (fetch-depth: 0)
+      </text>
+
+      <rect x="86" y="516" width="228" height="56" rx="9" fill="#111113" />
+      <text x="102" y="541" fill="#fafafa" font-family="'Inter', sans-serif" font-size="14" font-weight="600">
+        OWASP ZAP (DAST)
+      </text>
+      <text x="102" y="560" fill="#a1a1aa" font-family="'JetBrains Mono', monospace" font-size="11.5">
+        Baseline scan (-I) on live URL
+      </text>
+
+      <!-- Connector left -> center -->
+      <line x1="338" y1="349" x2="378" y2="349" stroke="#0f766e" stroke-width="2" />
+      <polygon points="378,343 388,349 378,355" fill="#0f766e" />
+
+      <!-- Center column: Cloudflare Workers Edge -->
+      <rect x="388" y="106" width="292" height="486" rx="14" fill="#ffffff" stroke="#111113" stroke-width="1.5" />
+      <rect x="412" y="130" width="186" height="28" rx="6" fill="#111113" />
+      <text
+        x="424"
+        y="149"
+        fill="#fafafa"
+        font-family="'JetBrains Mono', monospace"
+        font-size="12.5"
+        font-weight="500"
+      >
+        CLOUDFLARE WORKERS EDGE
+      </text>
+      <text x="412" y="190" fill="#111113" font-family="'Inter', sans-serif" font-size="20" font-weight="600">
+        Hono 5 + HTMX
+      </text>
+      <text x="412" y="213" fill="#52525b" font-family="'Inter', sans-serif" font-size="13.5">
+        Server-rendered HTML fragments
+      </text>
+
+      <rect x="412" y="238" width="244" height="68" rx="9" fill="#fafafa" stroke="#e4e4e7" />
+      <text x="428" y="264" fill="#0f766e" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="500">
+        SECURITY HEADERS
+      </text>
+      <text x="428" y="287" fill="#111113" font-family="'Inter', sans-serif" font-size="13.5" font-weight="500">
+        CSP, HSTS, nosniff, DENY
+      </text>
+
+      <rect x="412" y="320" width="244" height="68" rx="9" fill="#fafafa" stroke="#e4e4e7" />
+      <text x="428" y="346" fill="#0f766e" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="500">
+        KV RATE LIMITER
+      </text>
+      <text x="428" y="369" fill="#111113" font-family="'Inter', sans-serif" font-size="13.5" font-weight="500">
+        5/min auth · 60/min write
+      </text>
+
+      <rect x="412" y="402" width="244" height="80" rx="9" fill="#fafafa" stroke="#e4e4e7" />
+      <text x="428" y="428" fill="#0f766e" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="500">
+        HARDENED AUTH
+      </text>
+      <text x="428" y="451" fill="#111113" font-family="'Inter', sans-serif" font-size="13.5" font-weight="500">
+        PBKDF2-SHA256 (100k iter)
+      </text>
+      <text x="428" y="470" fill="#52525b" font-family="'JetBrains Mono', monospace" font-size="11.5">
+        HttpOnly · SameSite=Lax cookie
+      </text>
+
+      <rect x="412" y="496" width="244" height="72" rx="9" fill="#fafafa" stroke="#e4e4e7" />
+      <text x="428" y="522" fill="#0f766e" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="500">
+        OBSERVABILITY
+      </text>
+      <text x="428" y="545" fill="#111113" font-family="'Inter', sans-serif" font-size="13.5" font-weight="500">
+        Structured JSON Request Logs
+      </text>
+
+      <!-- Connectors center -> right -->
+      <path d="M680 260 L720 185" fill="none" stroke="#0f766e" stroke-width="2" />
+      <polygon points="715,182 726,178 724,189" fill="#0f766e" />
+      <line x1="680" y1="322" x2="720" y2="305" stroke="#0f766e" stroke-width="2" />
+      <polygon points="717,300 728,302 721,310" fill="#0f766e" />
+      <path d="M680 390 L720 415" fill="none" stroke="#0f766e" stroke-width="2" />
+      <polygon points="722,409 728,419 717,418" fill="#0f766e" />
+      <path d="M680 510 L720 532" fill="none" stroke="#0f766e" stroke-width="2" />
+      <polygon points="722,526 728,536 717,535" fill="#0f766e" />
+
+      <!-- Right column: Native Bindings & Uptime -->
+      <rect x="730" y="106" width="258" height="106" rx="12" fill="#ffffff" stroke="#e4e4e7" />
+      <text x="754" y="140" fill="#0f766e" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="500">
+        CLOUDFLARE D1
+      </text>
+      <text x="754" y="166" fill="#111113" font-family="'Inter', sans-serif" font-size="16" font-weight="600">
+        SQLite Data
+      </text>
+      <text x="754" y="188" fill="#52525b" font-family="'Inter', sans-serif" font-size="12.5">
+        Users, posts, likes, follows
+      </text>
+
+      <rect x="730" y="232" width="258" height="106" rx="12" fill="#ffffff" stroke="#e4e4e7" />
+      <text x="754" y="266" fill="#0f766e" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="500">
+        CLOUDFLARE KV
+      </text>
+      <text x="754" y="292" fill="#111113" font-family="'Inter', sans-serif" font-size="16" font-weight="600">
+        Sessions &amp; Limits
+      </text>
+      <text x="754" y="314" fill="#52525b" font-family="'Inter', sans-serif" font-size="12.5">
+        7-day TTL + IP windows
+      </text>
+
+      <rect x="730" y="358" width="258" height="106" rx="12" fill="#ffffff" stroke="#e4e4e7" />
+      <text x="754" y="392" fill="#0f766e" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="500">
+        CLOUDFLARE R2
+      </text>
+      <text x="754" y="418" fill="#111113" font-family="'Inter', sans-serif" font-size="16" font-weight="600">
+        5 MB Image Uploads
+      </text>
+      <text x="754" y="440" fill="#52525b" font-family="'Inter', sans-serif" font-size="12.5">
+        MIME check + UUID keys
+      </text>
+
+      <rect x="730" y="484" width="258" height="108" rx="12" fill="#f0fdfa" stroke="#99f6e4" />
+      <text x="754" y="518" fill="#0f766e" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="500">
+        UPTIME CRON (15 MIN)
+      </text>
+      <text x="754" y="544" fill="#111113" font-family="'Inter', sans-serif" font-size="16" font-weight="600">
+        /health Probe
+      </text>
+      <text x="754" y="566" fill="#0f766e" font-family="'JetBrains Mono', monospace" font-size="12">
+        D1 + KV + R2 (503 on fail)
+      </text>
+    </svg>
   ) : slug === "anagata-lms" ? (
     <svg
       class="project-visual-svg"

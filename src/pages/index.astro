@@ -61,6 +61,8 @@ const homeJsonLd = {
         .map((item) => item.href),
       knowsAbout: [
         "Full-stack web systems",
+        "DevSecOps",
+        "Cloudflare Workers",
         "UI craft",
         "AWS cloud fundamentals",
         "Next.js",
@@ -74,7 +76,7 @@ const homeJsonLd = {
 
 <SiteLayout
   title="Sulthan Yasin · Software Engineer (Full-Stack, UI & AWS)"
-  description="Sulthan Yasin, Software Engineer and Information Systems student at UPN Veteran Jakarta. Full-stack web systems, UI craft, AWS cloud, and BIBO case study."
+  description="Sulthan Yasin, Software Engineer and Information Systems student at UPN Veteran Jakarta. Full-stack web systems, DevSecOps on Cloudflare, and UI craft."
   ogImageAlt="Sulthan Yasin, Software Engineer portfolio preview"
   jsonLd={homeJsonLd}
 >
@@ -239,7 +241,44 @@ const homeJsonLd = {
     </p>
 
     <p data-nav-row>
-      I also led{" "}
+      I also built{" "}
+      <span class="popover-wrap popover-wrap--inline" data-popover-wrap>
+        <a class="inline-entity" href="/work/x-clone" aria-expanded="false" data-popover-trigger data-nav-item>
+          <BrandMark brand="xclone" size="sm" />
+          <span>X-Clone</span>
+        </a>
+        <span class="popover-card popover-card--inline" role="region" aria-label="X-Clone preview">
+          <span class="popover-head">
+            <span class="popover-badge popover-badge--brand" aria-hidden="true">
+              <BrandMark brand="xclone" size="md" />
+            </span>
+            <span>
+              <span class="popover-name">X-Clone</span>
+              <span class="popover-handle">DevSecOps · Cloudflare Workers</span>
+            </span>
+          </span>
+          <span class="popover-kicker">Highlights</span>
+          <span class="popover-items">
+            <span>
+              <span class="popover-item-title">6-Gate Security CI &amp; Live DAST</span>
+              <span class="popover-item-meta">Semgrep · Trivy · Gitleaks · OWASP ZAP</span>
+            </span>
+          </span>
+          <span class="popover-actions">
+            <a class="popover-btn" href="/work/x-clone">
+              Read case study →
+            </a>
+            <a
+              class="popover-btn"
+              href="https://x.sulthanyasin.dev"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Visit x.sulthanyasin.dev ↗
+            </a>
+          </span>
+        </span>
+      </span>, a DevSecOps social app on Cloudflare Workers, and led{" "}
       <span class="popover-wrap popover-wrap--inline" data-popover-wrap>
         <a class="inline-entity" href="/work/bibo" aria-expanded="false" data-popover-trigger data-nav-item>
           <BrandMark brand="bibo" size="sm" />
@@ -304,6 +343,10 @@ const homeJsonLd = {
         </div>
         <p class="popover-kicker">Highlights</p>
         <div class="popover-items">
+          <div>
+            <span class="popover-item-title">x-clone</span>
+            <span class="popover-item-meta">Hono · Cloudflare Workers · DevSecOps</span>
+          </div>
           <div>
             <span class="popover-item-title">sulthanyasin.dev</span>
             <span class="popover-item-meta">Astro · TypeScript · Static Edge</span>
@@ -473,21 +516,47 @@ const homeJsonLd = {
       });
     }
 
-    // Single-active-popover controller + trigger-anchored clamping
+    // Single-active-popover controller + responsive trigger-anchored clamping
     const wraps = Array.from(document.querySelectorAll<HTMLElement>("[data-popover-wrap]"));
     const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    const mobileMedia = window.matchMedia("(max-width: 560px)");
     let activePopover: HTMLElement | null = null;
     let closeTimer: number | undefined;
+    let lastPointerType = "mouse";
 
     function clampPopover(wrap: HTMLElement) {
       const card = wrap.querySelector<HTMLElement>(".popover-card");
       if (!card) return;
       const trigger = wrap.querySelector<HTMLElement>("[data-popover-trigger]") ?? wrap;
-      const wrapRect = wrap.getBoundingClientRect();
-      const triggerRect = trigger.getBoundingClientRect();
+      const triggerRects = trigger.getClientRects();
+      const triggerRect = triggerRects[triggerRects.length - 1] ?? trigger.getBoundingClientRect();
       const cardWidth = card.offsetWidth;
+      const cardHeight = card.offsetHeight;
       const pad = 16;
-      const naturalLeft = wrapRect.left;
+      const triggerCenter = triggerRect.left + triggerRect.width / 2;
+
+      if (mobileMedia.matches) {
+        const left = Math.round(
+          Math.max(pad, Math.min(window.innerWidth - pad - cardWidth, triggerCenter - cardWidth / 2))
+        );
+        let top = Math.round(triggerRect.bottom + 8);
+        let originY = "top";
+        if (top + cardHeight > window.innerHeight - pad && triggerRect.top - cardHeight - 8 >= pad) {
+          top = Math.round(triggerRect.top - cardHeight - 8);
+          originY = "bottom";
+        } else {
+          top = Math.round(Math.max(pad, Math.min(window.innerHeight - pad - cardHeight, top)));
+        }
+        card.style.left = `${left}px`;
+        card.style.top = `${top}px`;
+        const originX = Math.max(14, Math.min(cardWidth - 14, Math.round(triggerCenter - left)));
+        card.style.transformOrigin = `${originX}px ${originY}`;
+        return;
+      }
+
+      card.style.top = "";
+      const anchorRect = wrap.getClientRects()[0] ?? wrap.getBoundingClientRect();
+      const naturalLeft = anchorRect.left;
       let shift = 0;
       if (naturalLeft + cardWidth > window.innerWidth - pad) {
         shift = window.innerWidth - pad - (naturalLeft + cardWidth);
@@ -498,7 +567,6 @@ const homeJsonLd = {
       const roundedShift = Math.round(shift);
       card.style.left = roundedShift !== 0 ? `${roundedShift}px` : "";
       const finalLeft = naturalLeft + roundedShift;
-      const triggerCenter = triggerRect.left + triggerRect.width / 2;
       const originX = Math.max(14, Math.min(cardWidth - 14, Math.round(triggerCenter - finalLeft)));
       card.style.transformOrigin = `${originX}px top`;
     }
@@ -558,8 +626,23 @@ const homeJsonLd = {
       }
     }
 
-    document.addEventListener("pointerdown", () => setInputMode("pointer"), { passive: true });
+    document.addEventListener(
+      "pointerdown",
+      (event) => {
+        lastPointerType = event.pointerType || "mouse";
+        setInputMode("pointer");
+      },
+      { passive: true }
+    );
     document.addEventListener("pointermove", () => setInputMode("pointer"), { passive: true });
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (activePopover && mobileMedia.matches) openPopover(null);
+      },
+      { passive: true }
+    );
 
     window.addEventListener(
       "resize",
@@ -621,13 +704,14 @@ const homeJsonLd = {
       }
     }
 
-    // Sync state on focus (e.g. Tab navigation)
+    // Sync state on focus (e.g. Tab navigation; skip auto-open on touch tap race)
     grid.forEach((row, r) => {
       row.forEach((el, c) => {
         el.addEventListener("focus", () => {
           curRow = r;
           curCol = c;
           setVisualSelected(el);
+          if (isCoarsePointer || lastPointerType === "touch") return;
           const wrap = el.closest<HTMLElement>("[data-popover-wrap]");
           openPopover(wrap);
         });
@@ -636,6 +720,7 @@ const homeJsonLd = {
 
     wraps.forEach((wrap) => {
       wrap.addEventListener("focusin", () => {
+        if (isCoarsePointer || lastPointerType === "touch") return;
         openPopover(wrap);
       });
 

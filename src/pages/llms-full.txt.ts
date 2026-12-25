@@ -49,6 +49,7 @@ export const GET: APIRoute = () => {
       `URL: ${base}/work/${project.slug}`,
       `Role: ${project.role}`,
       `Category: ${project.category}`,
+      ...project.links.map((link) => `${link.label}: ${link.href}`),
       "",
       ...project.lead.map((p) => `${stripEmphasis(p)}\n`),
       ...project.sections.flatMap((section) => [

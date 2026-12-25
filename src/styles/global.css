@@ -16,9 +16,7 @@
   --shadow-popover: 0 14px 34px -8px rgba(17, 17, 19, 0.12),
     0 2px 6px rgba(17, 17, 19, 0.04);
   --shadow-keycap: 0 1px 0 0 #e4e4e7, 0 1px 2px rgba(17, 17, 19, 0.04);
-  --glass-bg: rgba(255, 255, 255, 0.82);
-  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 0 0 1px rgba(17, 17, 19, 0.065),
+  --card-shadow: 0 0 0 1px rgba(17, 17, 19, 0.08),
     0 16px 36px -8px rgba(17, 17, 19, 0.14),
     0 4px 10px -2px rgba(17, 17, 19, 0.05);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -36,11 +34,13 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   min-width: 320px;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -303,12 +303,10 @@ a.inline-entity:focus-visible {
   width: 17.75rem;
   max-width: calc(100vw - 2rem);
   padding: 0.9rem;
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background: var(--surface);
   border: 0;
   border-radius: 0.875rem;
-  box-shadow: var(--glass-shadow);
+  box-shadow: var(--card-shadow);
   text-align: left;
   font-weight: 400;
   line-height: 1.45;
@@ -446,9 +444,9 @@ a.inline-entity:focus-visible {
   width: 100%;
   min-height: 2rem;
   padding: 0.35rem 0.65rem;
-  border: 1px solid rgba(17, 17, 19, 0.08);
+  border: 1px solid var(--border);
   border-radius: 7px;
-  background: rgba(17, 17, 19, 0.045);
+  background: var(--surface-subtle);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 0.8rem;
@@ -747,11 +745,13 @@ a.inline-entity:focus-visible {
 
 .project-visual {
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: 12px;
-  background: var(--surface-subtle);
-  aspect-ratio: 16 / 9;
-  box-shadow: 0 1px 3px rgba(17, 17, 19, 0.04);
+  background: #fafafa;
+  aspect-ratio: 1050 / 660;
+  box-shadow:
+    inset 0 0 0 1px rgba(17, 17, 19, 0.07),
+    0 1px 2px rgba(17, 17, 19, 0.04);
 }
 
 .project-visual-img,
@@ -986,9 +986,29 @@ a.inline-entity:focus-visible {
     display: none;
   }
 
+  .popover-card {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(17.75rem, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+    z-index: 60;
+  }
+
+  .popover-card::before {
+    display: none;
+  }
+
   .keycap-row {
-    grid-template-columns: 28px minmax(0, 1fr) auto;
-    gap: 0.2rem 0.75rem;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.15rem 0.75rem;
+    margin-inline: -0.45rem;
+    padding: 0.6rem 0.45rem;
+  }
+
+  .keycap {
+    grid-row: 1 / span 2;
+    align-self: center;
   }
 
   .keycap-desc {
@@ -999,6 +1019,16 @@ a.inline-entity:focus-visible {
   .article-metrics {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
+  }
+
+  .article-pager {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .pager-link--next {
+    align-items: flex-start;
+    text-align: left;
   }
 }
 
@@ -1016,8 +1046,8 @@ a.inline-entity:focus-visible {
   }
 
   .popover-btn:hover {
-    background: rgba(17, 17, 19, 0.085);
-    border-color: rgba(17, 17, 19, 0.16);
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
   }
 
   .keycap-row:hover {
@@ -1064,6 +1094,10 @@ a.inline-entity:focus-visible {
 
   .popover-btn {
     min-height: 2.5rem;
+  }
+
+  .footer-icons {
+    margin-right: 0;
   }
 
   .footer-icons a {

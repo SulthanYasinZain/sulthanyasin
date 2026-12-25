@@ -35,9 +35,10 @@ export const GET: APIRoute = () => {
     ),
     "",
     "## Case Studies",
-    ...projects.map(
-      (p) => `- [${p.title}](${base}/work/${p.slug}): ${p.tagline}`
-    ),
+    ...projects.flatMap((p) => [
+      `- [${p.title}](${base}/work/${p.slug}): ${p.tagline}`,
+      ...p.links.map((link) => `  - [${link.label}](${link.href})`),
+    ]),
     "",
     "## Full Context",
     `- [Complete site content](${base}/llms-full.txt): Full case study text and details in plain Markdown`,
