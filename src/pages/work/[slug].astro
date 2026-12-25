@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import BrandMark, { type BrandId } from "../../components/BrandMark.astro";
 import ProjectVisual from "../../components/ProjectVisual.astro";
 import WorkFigure from "../../components/WorkFigure.astro";
 import { profile, projects, type ProjectCaseStudy } from "../../data/portfolio";
@@ -82,15 +83,49 @@ const articleJsonLd = {
   ],
 };
 
-function splitEmphasis(text: string): Array<{ text: string; italic: boolean }> {
-  return text
-    .split(/(\*[^*]+\*)/g)
-    .filter(Boolean)
-    .map((chunk) =>
-      chunk.startsWith("*") && chunk.endsWith("*") && chunk.length > 2
-        ? { text: chunk.slice(1, -1), italic: true }
-        : { text: chunk, italic: false }
-    );
+type InlineToken =
+  | { type: "text"; text: string }
+  | { type: "italic"; text: string }
+  | { type: "color"; hex: string }
+  | { type: "link"; label: string; href: string; brand?: BrandId };
+
+function parseInlineTokens(text: string): InlineToken[] {
+  const regex =
+    /(\[[^\]]+\]\(https?:\/\/[^)]+\)|#[0-9A-Fa-f]{6}\b|\*[^*]+\*)/g;
+  const tokens: InlineToken[] = [];
+  let lastIndex = 0;
+
+  for (const match of text.matchAll(regex)) {
+    const idx = match.index ?? 0;
+    if (idx > lastIndex) {
+      tokens.push({ type: "text", text: text.slice(lastIndex, idx) });
+    }
+    const raw = match[0];
+    if (raw.startsWith("[")) {
+      const linkMatch = raw.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+      if (linkMatch) {
+        const [, label, href] = linkMatch;
+        const brand: BrandId | undefined = href.includes("x.sulthanyasin.dev")
+          ? "xclone"
+          : undefined;
+        tokens.push({ type: "link", label, href, brand });
+      } else {
+        tokens.push({ type: "text", text: raw });
+      }
+    } else if (raw.startsWith("#")) {
+      tokens.push({ type: "color", hex: raw });
+    } else if (raw.startsWith("*") && raw.endsWith("*") && raw.length > 2) {
+      tokens.push({ type: "italic", text: raw.slice(1, -1) });
+    } else {
+      tokens.push({ type: "text", text: raw });
+    }
+    lastIndex = idx + raw.length;
+  }
+
+  if (lastIndex < text.length) {
+    tokens.push({ type: "text", text: text.slice(lastIndex) });
+  }
+  return tokens;
 }
 ---
 
@@ -145,8 +180,31 @@ function splitEmphasis(text: string): Array<{ text: string; italic: boolean }> {
     <div class="article">
       {project.lead.map((paragraph) => (
         <p>
-          {splitEmphasis(paragraph).map((part) =>
-            part.italic ? <em>{part.text}</em> : part.text
+          {parseInlineTokens(paragraph).map((part) =>
+            part.type === "italic" ? (
+              <em>{part.text}</em>
+            ) : part.type === "color" ? (
+              <span class="inline-swatch">
+                <span
+                  class="swatch-dot"
+                  style={`background:${part.hex}`}
+                  aria-hidden="true"
+                ></span>
+                <span class="swatch-code">{part.hex}</span>
+              </span>
+            ) : part.type === "link" ? (
+              <a
+                class="inline-entity inline-entity--article"
+                href={part.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {part.brand && <BrandMark brand={part.brand} size="sm" />}
+                <span>{part.label}</span>
+              </a>
+            ) : (
+              part.text
+            )
           )}
         </p>
       ))}
@@ -201,8 +259,31 @@ function splitEmphasis(text: string): Array<{ text: string; italic: boolean }> {
 
           {section.paragraphs?.map((paragraph) => (
             <p>
-              {splitEmphasis(paragraph).map((part) =>
-                part.italic ? <em>{part.text}</em> : part.text
+              {parseInlineTokens(paragraph).map((part) =>
+                part.type === "italic" ? (
+                  <em>{part.text}</em>
+                ) : part.type === "color" ? (
+                  <span class="inline-swatch">
+                    <span
+                      class="swatch-dot"
+                      style={`background:${part.hex}`}
+                      aria-hidden="true"
+                    ></span>
+                    <span class="swatch-code">{part.hex}</span>
+                  </span>
+                ) : part.type === "link" ? (
+                  <a
+                    class="inline-entity inline-entity--article"
+                    href={part.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {part.brand && <BrandMark brand={part.brand} size="sm" />}
+                    <span>{part.label}</span>
+                  </a>
+                ) : (
+                  part.text
+                )
               )}
             </p>
           ))}
@@ -210,7 +291,34 @@ function splitEmphasis(text: string): Array<{ text: string; italic: boolean }> {
           {section.bullets && (
             <ul>
               {section.bullets.map((bullet) => (
-                <li>{bullet}</li>
+                <li>
+                  {parseInlineTokens(bullet).map((part) =>
+                    part.type === "italic" ? (
+                      <em>{part.text}</em>
+                    ) : part.type === "color" ? (
+                      <span class="inline-swatch">
+                        <span
+                          class="swatch-dot"
+                          style={`background:${part.hex}`}
+                          aria-hidden="true"
+                        ></span>
+                        <span class="swatch-code">{part.hex}</span>
+                      </span>
+                    ) : part.type === "link" ? (
+                      <a
+                        class="inline-entity inline-entity--article"
+                        href={part.href}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {part.brand && <BrandMark brand={part.brand} size="sm" />}
+                        <span>{part.label}</span>
+                      </a>
+                    ) : (
+                      part.text
+                    )
+                  )}
+                </li>
               ))}
             </ul>
           )}

@@ -676,6 +676,38 @@ a.inline-entity:focus-visible {
   color: var(--ink);
 }
 
+.inline-swatch {
+  display: inline;
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.swatch-dot {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 0.24em;
+  vertical-align: middle;
+  position: relative;
+  top: -1.5px;
+  margin-right: 0.22rem;
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 19, 0.15);
+}
+
+.swatch-code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.inline-entity--article {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.22em;
+}
+
 .article ul {
   margin: -0.75rem 0 1.625rem;
   padding-left: 1.15rem;
@@ -1037,6 +1069,10 @@ a.inline-entity:focus-visible {
     text-decoration: underline;
     text-decoration-color: var(--border-strong);
     text-underline-offset: 0.22em;
+  }
+
+  a.inline-entity--article:hover {
+    text-decoration-color: var(--ink);
   }
 
   .icon-trigger:hover {

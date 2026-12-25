@@ -179,7 +179,7 @@ export const projects: ProjectCaseStudy[] = [
       "Built and deployed a live Hono + HTMX social application on Cloudflare Workers (D1, KV, R2) protected by PBKDF2-SHA256 authentication, strict security headers, KV rate limiting, 31 Vitest unit tests, a 6-job GitHub Actions DevSecOps pipeline, and 15-minute /health uptime monitoring.",
     lead: [
       "Security done right stays invisible until something tries to break your app. Done wrong, it gets bolted on at the end, or skipped the moment a deadline gets tight.",
-      "I built X-Clone to practice the opposite order. It's a working social app at x.sulthanyasin.dev with posts, comments, likes, reposts, follows, profiles, and image uploads, built specifically to put a real DevSecOps loop around a live edge app.",
+      "I built X-Clone to practice the opposite order. It's a working social app at [x.sulthanyasin.dev](https://x.sulthanyasin.dev) with posts, comments, likes, reposts, follows, profiles, and image uploads, built specifically to put a real DevSecOps loop around a live edge app.",
       "So how do you harden a small Cloudflare Workers app without burying a solo codebase in enterprise noise?",
       "Step one is shrinking what can go wrong in the first place.",
     ],
@@ -247,7 +247,7 @@ export const projects: ProjectCaseStudy[] = [
           "Quality: frozen pnpm install, Worker type generation with tsc, 31 Vitest tests (auth, feed, security headers, rate limits, and health), and a production build.",
           "Static & dependency scans: Semgrep SAST (p/auto) paired with pnpm audit --audit-level high against pnpm-lock.yaml.",
           "Filesystem & secrets: Trivy failing on HIGH or CRITICAL unfixed issues, plus Gitleaks scanning the full git history (fetch-depth: 0).",
-          "Live DAST: OWASP ZAP baseline scanning the real production deployment at x.sulthanyasin.dev.",
+          "Live DAST: OWASP ZAP baseline scanning the real production deployment at [x.sulthanyasin.dev](https://x.sulthanyasin.dev).",
         ],
       },
       {
