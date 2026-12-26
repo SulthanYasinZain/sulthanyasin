@@ -757,6 +757,187 @@ a.inline-entity:focus-visible {
   margin: 2rem 0 2.25rem;
 }
 
+.figure-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  cursor: zoom-in;
+  text-align: inherit;
+  transition: transform 140ms var(--ease-out);
+}
+
+.figure-trigger:active {
+  transform: scale(0.992);
+}
+
+.figure-zoom-badge {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(17, 17, 19, 0.08);
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(17, 17, 19, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms var(--ease-out);
+}
+
+.figure-trigger:focus-visible .figure-zoom-badge {
+  opacity: 1;
+}
+
+/* Fullscreen Image & Diagram Lightbox */
+.lightbox {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: clamp(0.75rem, 2.5vw, 1.5rem);
+  border: 0;
+  background: transparent;
+  color: #fafafa;
+  overflow: hidden;
+}
+
+.lightbox::backdrop {
+  background: rgba(10, 10, 12, 0.88);
+  opacity: 0;
+  transition: opacity 160ms var(--ease-out);
+}
+
+.lightbox.is-open::backdrop {
+  opacity: 1;
+}
+
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: min(94vw, 1440px);
+  min-height: 2.375rem;
+}
+
+.lightbox-counter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.lightbox-body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.lightbox-stage {
+  display: grid;
+  place-items: center;
+  max-width: min(94vw, 1440px);
+  max-height: 80dvh;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.lightbox.is-open .lightbox-stage {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: 80dvh;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  background: #fafafa;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-svg {
+  display: block;
+  width: min(92vw, 1240px);
+  max-height: 78dvh;
+  height: auto;
+  border-radius: 12px;
+  background: #fafafa;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-btn {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.375rem;
+  height: 2.375rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms var(--ease-out),
+    border-color 140ms var(--ease-out);
+}
+
+.lightbox-close {
+  margin-left: auto;
+}
+
+.lightbox-btn:active {
+  transform: scale(0.95);
+}
+
+.lightbox-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.lightbox-btn[hidden],
+.lightbox-counter[hidden] {
+  display: none;
+}
+
+.lightbox-caption {
+  margin: 0;
+  max-width: 640px;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+}
+
 .figure-frame {
   position: relative;
   aspect-ratio: 1050 / 660;
@@ -1107,6 +1288,15 @@ a.inline-entity:focus-visible {
     color: var(--ink);
     background: var(--surface-subtle);
   }
+
+  .figure-trigger:hover .figure-zoom-badge {
+    opacity: 1;
+  }
+
+  .lightbox-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.32);
+  }
 }
 
 :root[data-input-mode="keyboard"] .popover-card,
@@ -1121,6 +1311,15 @@ a.inline-entity:focus-visible {
 @media (pointer: coarse) {
   .keycap-enter {
     display: none;
+  }
+
+  .figure-zoom-badge {
+    opacity: 0.85;
+  }
+
+  .lightbox-btn {
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
   .icon-trigger {
@@ -1160,13 +1359,40 @@ a.inline-entity:focus-visible {
   .popover-btn:active,
   .keycap-row:active,
   .keycap-row:active .keycap,
-  .footer-icons a:active {
+  .footer-icons a:active,
+  .figure-trigger:active,
+  .lightbox-btn:active {
     transform: none !important;
+  }
+
+  .lightbox-stage {
+    transform: none !important;
+    transition: opacity 150ms ease !important;
   }
 
   .keycap-enter {
     transform: none !important;
     transition: opacity 140ms ease, color 140ms ease !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .lightbox-nav {
+    position: absolute;
+    bottom: 0.75rem;
+    z-index: 2;
+  }
+
+  .lightbox-prev {
+    left: 0.75rem;
+  }
+
+  .lightbox-next {
+    right: 0.75rem;
+  }
+
+  .lightbox-stage {
+    max-width: 94vw;
   }
 }
 

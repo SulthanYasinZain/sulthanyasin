@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import biboHero from "../assets/work/bibo-hero.png";
 import biboSystem from "../assets/work/bibo-system.png";
 import biboReading from "../assets/work/bibo-reading.png";
@@ -26,18 +26,43 @@ const imageMap = {
   "bibo-reading": biboReading,
   "bibo-iteration": biboIteration,
 } as const;
+
+const fullImage = await getImage({
+  src: imageMap[imageKey],
+  width: 1680,
+  format: "webp",
+});
 ---
 
 <figure class="article-figure">
-  <div class="figure-frame">
-    <Image
-      class="figure-img"
-      src={imageMap[imageKey]}
-      alt={alt}
-      widths={[640, 1280]}
-      sizes="(max-width: 680px) calc(100vw - 2rem), 640px"
-      loading={eager ? "eager" : "lazy"}
-    />
-  </div>
+  <button
+    type="button"
+    class="figure-trigger"
+    data-lightbox-trigger
+    data-lightbox-kind="image"
+    data-lightbox-src={fullImage.src}
+    data-lightbox-alt={alt}
+    data-lightbox-caption={caption}
+    aria-label={`View full size: ${alt}`}
+  >
+    <div class="figure-frame">
+      <Image
+        class="figure-img"
+        src={imageMap[imageKey]}
+        alt={alt}
+        widths={[640, 1280]}
+        sizes="(max-width: 680px) calc(100vw - 2rem), 640px"
+        loading={eager ? "eager" : "lazy"}
+      />
+    </div>
+    <span class="figure-zoom-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 3h6v6" />
+        <path d="M9 21H3v-6" />
+        <path d="M21 3l-7 7" />
+        <path d="M3 21l7-7" />
+      </svg>
+    </span>
+  </button>
   <figcaption class="article-caption">{caption}</figcaption>
 </figure>
