@@ -41,6 +41,8 @@ const fullImage = await getImage({
     data-lightbox-trigger
     data-lightbox-kind="image"
     data-lightbox-src={fullImage.src}
+    data-lightbox-width={fullImage.attributes.width}
+    data-lightbox-height={fullImage.attributes.height}
     data-lightbox-alt={alt}
     data-lightbox-caption={caption}
     aria-label={`View full size: ${alt}`}

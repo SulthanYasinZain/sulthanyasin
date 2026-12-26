@@ -452,6 +452,12 @@ function parseInlineTokens(text: string): InlineToken[] {
         const img = document.createElement("img");
         img.className = "lightbox-img";
         img.src = trigger.dataset.lightboxSrc ?? "";
+        const width = Number(trigger.dataset.lightboxWidth);
+        const height = Number(trigger.dataset.lightboxHeight);
+        if (width > 0 && height > 0) {
+          img.width = width;
+          img.height = height;
+        }
         img.alt = alt;
         img.decoding = "async";
         stageEl.appendChild(img);
