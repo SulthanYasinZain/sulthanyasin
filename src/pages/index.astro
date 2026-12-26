@@ -16,6 +16,7 @@ const homeJsonLd = {
       "@id": `${profile.website}/#website`,
       url: `${profile.website}/`,
       name: profile.name,
+      alternateName: "sulthanyasin.dev",
       inLanguage: "en",
       publisher: {
         "@id": `${profile.website}/#person`,
@@ -25,7 +26,7 @@ const homeJsonLd = {
       "@type": "ProfilePage",
       "@id": `${profile.website}/#profilepage`,
       url: `${profile.website}/`,
-      name: "Sulthan Yasin · Software Engineer (Full-Stack, UI & AWS)",
+      name: "Sulthan Yasin · Software Engineer",
       inLanguage: "en",
       isPartOf: {
         "@id": `${profile.website}/#website`,
@@ -64,18 +65,29 @@ const homeJsonLd = {
         "DevSecOps",
         "Cloudflare Workers",
         "UI craft",
-        "AWS cloud fundamentals",
+        "Cloud",
         "Next.js",
         "TypeScript",
         "Astro",
       ],
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${profile.website}/#projects`,
+      name: "Projects",
+      itemListElement: projects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: project.title,
+        url: `${profile.website}/work/${project.slug}`,
+      })),
     },
   ],
 };
 ---
 
 <SiteLayout
-  title="Sulthan Yasin · Software Engineer (Full-Stack, UI & AWS)"
+  title="Sulthan Yasin · Software Engineer"
   description="Sulthan Yasin, Software Engineer and Information Systems student at UPN Veteran Jakarta. Full-stack web systems, DevSecOps on Cloudflare, and UI craft."
   ogImageAlt="Sulthan Yasin, Software Engineer portfolio preview"
   jsonLd={homeJsonLd}
@@ -156,7 +168,7 @@ const homeJsonLd = {
           data-nav-item
         >
           <BrandMark brand="aws" size="sm" />
-          <span>AWS cloud fundamentals</span>
+          <span>Cloud</span>
         </a>
         <span class="popover-card popover-card--inline" role="region" aria-label="AWS certification preview">
           <span class="popover-head">
@@ -476,7 +488,7 @@ const homeJsonLd = {
       <h2 class="section-label" id="projects-title">Projects</h2>
     </div>
 
-    <div class="keycap-list" data-project-list>
+    <nav class="keycap-list" aria-label="Projects" data-project-list>
       {projects.map((project) => (
         <a
           class="keycap-row"
@@ -490,7 +502,7 @@ const homeJsonLd = {
           <span class="keycap-enter" aria-hidden="true">↵</span>
         </a>
       ))}
-    </div>
+    </nav>
   </section>
 
   <script>

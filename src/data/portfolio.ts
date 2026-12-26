@@ -87,7 +87,7 @@ export const profile = {
   fullName: "Muhammad Sulthan Yasin Zain",
   role: "Software Engineer",
   tagline:
-    "Full-stack web engineering with strong UI craft, automated testing, and AWS cloud fundamentals.",
+    "Full-stack web engineering with strong UI craft, DevSecOps, and cloud.",
   location: "Tangerang Selatan, Indonesia",
   email: "sulthanzain28@gmail.com",
   website: "https://sulthanyasin.dev",

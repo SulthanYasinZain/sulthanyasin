@@ -14,7 +14,7 @@ export const GET: APIRoute = () => {
   const lines: string[] = [
     `# ${profile.name}`,
     "",
-    `> ${profile.fullName} is a ${profile.role} and ${education.degree} student at ${education.institution} (${education.gpa} GPA), focused on full-stack web systems, UI craft, and AWS cloud fundamentals.`,
+    `> ${profile.fullName} is a ${profile.role} and ${education.degree} student at ${education.institution} (${education.gpa} GPA), focused on full-stack web systems, UI craft, and cloud.`,
     "",
     "## Profile",
     `- Website: ${base}/`,
